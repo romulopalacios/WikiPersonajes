@@ -1,20 +1,21 @@
+/**
+ * APP.JS - Punto de entrada principal
+ * Arquitectura mejorada con:
+ * - Context API para estado global
+ * - React Navigation para navegación
+ * - Estructura modular y escalable
+ */
+
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { CharactersProvider } from './src/context';
+import { AppNavigator } from './src/navigation';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <CharactersProvider>
+      <StatusBar style="light" />
+      <AppNavigator />
+    </CharactersProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
